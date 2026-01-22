@@ -75,14 +75,32 @@ local function removeESP(player)
 	end
 end
 
+-- Esconder ESP temporariamente (quando morrem)
+local function hideESP(player)
+	if not ESPObjects[player] then return end
+	local esp = ESPObjects[player]
+	
+	for key, obj in pairs(esp) do
+		if key ~= "Highlight" then
+			if obj and obj.Visible ~= nil then
+				obj.Visible = false
+			end
+		elseif obj and typeof(obj) == "Instance" then
+			obj.Enabled = false
+		end
+	end
+end
+
 -- Criar ou atualizar Highlight
 local function createOrUpdateHighlight(player, character)
-	if not ESPObjects[player] then return end
+	if not ESPObjects[player] then 
+		createESP(player)
+	end
 	
 	local esp = ESPObjects[player]
 	
 	-- Remover highlight antigo se existir
-	if esp.Highlight then
+	if esp.Highlight and typeof(esp.Highlight) == "Instance" then
 		esp.Highlight:Destroy()
 	end
 	
@@ -100,28 +118,40 @@ local function createOrUpdateHighlight(player, character)
 	esp.Highlight = highlight
 end
 
-Players.PlayerRemoving:Connect(removeESP)
-
--- Monitorar quando characters spawnam
-Players.PlayerAdded:Connect(function(player)
+-- Configurar eventos de character para um player
+local function setupPlayerCharacter(player)
+	if player == LocalPlayer then return end
+	
+	-- Quando o character spawna
 	player.CharacterAdded:Connect(function(character)
-		if ESPEnabled and player ~= LocalPlayer then
+		if ESPEnabled then
 			task.wait(0.1) -- Pequeno delay para garantir que tudo carregou
 			createOrUpdateHighlight(player, character)
 		end
 	end)
-end)
+	
+	-- Quando o character é removido (morte)
+	player.CharacterRemoving:Connect(function()
+		hideESP(player)
+	end)
+	
+	-- Se já tem character, configurar agora
+	if player.Character then
+		if ESPEnabled then
+			createOrUpdateHighlight(player, player.Character)
+		end
+	end
+end
+
+-- Remover ESP completamente quando player sai
+Players.PlayerRemoving:Connect(removeESP)
+
+-- Monitorar novos players
+Players.PlayerAdded:Connect(setupPlayerCharacter)
 
 -- Para players já no jogo
 for _, player in ipairs(Players:GetPlayers()) do
-	if player ~= LocalPlayer then
-		player.CharacterAdded:Connect(function(character)
-			if ESPEnabled then
-				task.wait(0.1)
-				createOrUpdateHighlight(player, character)
-			end
-		end)
-	end
+	setupPlayerCharacter(player)
 end
 
 -- Get equipped item name
@@ -142,7 +172,7 @@ RunService.RenderStepped:Connect(function()
 					if obj and obj.Visible ~= nil then
 						obj.Visible = false
 					end
-				elseif obj then
+				elseif obj and typeof(obj) == "Instance" then
 					obj.Enabled = false
 				end
 			end
@@ -160,11 +190,14 @@ RunService.RenderStepped:Connect(function()
 			local humanoid = player.Character:FindFirstChild("Humanoid")
 
 			if hrp and humanoid and humanoid.Health > 0 then
-				createESP(player)
+				if not ESPObjects[player] then
+					createESP(player)
+				end
+				
 				local esp = ESPObjects[player]
 				
-				-- Criar/Atualizar highlight se não existir
-				if not esp.Highlight or not esp.Highlight.Parent then
+				-- Criar/Atualizar highlight se não existir ou foi destruído
+				if not esp.Highlight or not esp.Highlight.Parent or esp.Highlight.Adornee ~= player.Character then
 					createOrUpdateHighlight(player, player.Character)
 				else
 					esp.Highlight.Enabled = true
@@ -232,7 +265,8 @@ RunService.RenderStepped:Connect(function()
 					end
 				end
 			else
-				removeESP(player)
+				-- Player está morto, apenas esconder ESP ao invés de remover
+				hideESP(player)
 			end
 		end
 	end
