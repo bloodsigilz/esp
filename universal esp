@@ -353,15 +353,15 @@ local function createESP(player)
 
 	esp.Name.Size = 14
 	esp.Name.Center = true
-	esp.Name.Outline = true
+	esp.Name.Outline = false
 
 	esp.Distance.Size = 13
 	esp.Distance.Center = true
-	esp.Distance.Outline = true
+	esp.Distance.Outline = false
 
 	esp.Item.Size = 13
 	esp.Item.Center = true
-	esp.Item.Outline = true
+	esp.Item.Outline = false
 
 	esp.HealthBar.Thickness = 2
 	esp.HealthBarBG.Thickness = 2
