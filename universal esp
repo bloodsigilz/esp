@@ -14,13 +14,13 @@ local Camera = workspace.CurrentCamera
 local UIS = game:GetService("UserInputService")
 local ESPObjects = {}
 
--- ESP Color (default cyan for modern look)
-local ESPColor = Color3.new(0.4, 0.7, 1)
-local RValue = 102
-local GValue = 178
+-- ESP Color (default white)
+local ESPColor = Color3.new(1, 1, 1)
+local RValue = 255
+local GValue = 255
 local BValue = 255
 
--- Create UI with modern dark theme
+-- Create UI
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "ESPColorUI"
 ScreenGui.ResetOnSpawn = false
@@ -29,245 +29,205 @@ ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
 MainFrame.Parent = ScreenGui
-MainFrame.BackgroundColor3 = Color3.fromRGB(32, 34, 37) -- Discord dark background
-MainFrame.BorderSizePixel = 1
-MainFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
-MainFrame.Position = UDim2.new(0.5, -165, 0.5, -155)
-MainFrame.Size = UDim2.new(0, 330, 0, 310)
+MainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.5, -150, 0.5, -140)
+MainFrame.Size = UDim2.new(0, 300, 0, 280)
 MainFrame.Visible = false
 MainFrame.Active = true
 MainFrame.Draggable = true
 
--- Top accent bar (Steam-style)
-local AccentBar = Instance.new("Frame")
-AccentBar.Name = "AccentBar"
-AccentBar.Parent = MainFrame
-AccentBar.BackgroundColor3 = Color3.fromRGB(47, 49, 54)
-AccentBar.BorderSizePixel = 0
-AccentBar.Position = UDim2.new(0, 0, 0, 0)
-AccentBar.Size = UDim2.new(1, 0, 0, 2)
-
--- Title bar
-local TitleBar = Instance.new("Frame")
-TitleBar.Name = "TitleBar"
-TitleBar.Parent = MainFrame
-TitleBar.BackgroundColor3 = Color3.fromRGB(47, 49, 54)
-TitleBar.BorderSizePixel = 0
-TitleBar.Position = UDim2.new(0, 0, 0, 0)
-TitleBar.Size = UDim2.new(1, 0, 0, 40)
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 8)
+UICorner.Parent = MainFrame
 
 local Title = Instance.new("TextLabel")
 Title.Name = "Title"
-Title.Parent = TitleBar
+Title.Parent = MainFrame
 Title.BackgroundTransparency = 1
-Title.Position = UDim2.new(0, 15, 0, 0)
-Title.Size = UDim2.new(1, -30, 1, 0)
+Title.Position = UDim2.new(0, 0, 0, 5)
+Title.Size = UDim2.new(1, 0, 0, 30)
 Title.Font = Enum.Font.GothamBold
-Title.Text = "ESP SETTINGS"
-Title.TextColor3 = Color3.fromRGB(255, 255, 255)
-Title.TextSize = 14
-Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Text = "ESP Color Settings"
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.TextSize = 16
 
--- Red Slider Section
-local RSection = Instance.new("Frame")
-RSection.Parent = MainFrame
-RSection.BackgroundTransparency = 1
-RSection.Position = UDim2.new(0, 15, 0, 55)
-RSection.Size = UDim2.new(1, -30, 0, 40)
-
+-- Red Slider
 local RLabel = Instance.new("TextLabel")
-RLabel.Parent = RSection
+RLabel.Parent = MainFrame
 RLabel.BackgroundTransparency = 1
-RLabel.Position = UDim2.new(0, 0, 0, 0)
-RLabel.Size = UDim2.new(0, 100, 0, 20)
-RLabel.Font = Enum.Font.GothamMedium
-RLabel.Text = "RED"
-RLabel.TextColor3 = Color3.fromRGB(185, 187, 190)
-RLabel.TextSize = 12
+RLabel.Position = UDim2.new(0, 20, 0, 45)
+RLabel.Size = UDim2.new(0, 30, 0, 20)
+RLabel.Font = Enum.Font.Gotham
+RLabel.Text = "R:"
+RLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
+RLabel.TextSize = 14
 RLabel.TextXAlignment = Enum.TextXAlignment.Left
 
-local RSliderBG = Instance.new("Frame")
-RSliderBG.Parent = RSection
-RSliderBG.BackgroundColor3 = Color3.fromRGB(24, 25, 28)
-RSliderBG.BorderSizePixel = 1
-RSliderBG.BorderColor3 = Color3.fromRGB(0, 0, 0)
-RSliderBG.Position = UDim2.new(0, 0, 0, 22)
-RSliderBG.Size = UDim2.new(0, 210, 0, 6)
+local RSlider = Instance.new("Frame")
+RSlider.Parent = MainFrame
+RSlider.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+RSlider.BorderSizePixel = 0
+RSlider.Position = UDim2.new(0, 50, 0, 45)
+RSlider.Size = UDim2.new(0, 150, 0, 20)
 
-local RSliderButton = Instance.new("Frame")
-RSliderButton.Parent = RSliderBG
-RSliderButton.BackgroundColor3 = Color3.fromRGB(237, 66, 69) -- Discord red
+local RSliderButton = Instance.new("TextButton")
+RSliderButton.Parent = RSlider
+RSliderButton.BackgroundColor3 = Color3.fromRGB(255, 100, 100)
 RSliderButton.BorderSizePixel = 0
-RSliderButton.Size = UDim2.new(0.4, 0, 1, 0)
-
-local RSliderHitbox = Instance.new("TextButton")
-RSliderHitbox.Parent = RSliderBG
-RSliderHitbox.BackgroundTransparency = 1
-RSliderHitbox.Size = UDim2.new(1, 0, 1, 0)
-RSliderHitbox.Text = ""
+RSliderButton.Size = UDim2.new(1, 0, 1, 0)
+RSliderButton.Text = ""
 
 local RBox = Instance.new("TextBox")
-RBox.Parent = RSection
-RBox.BackgroundColor3 = Color3.fromRGB(24, 25, 28)
-RBox.BorderSizePixel = 1
-RBox.BorderColor3 = Color3.fromRGB(0, 0, 0)
-RBox.Position = UDim2.new(0, 220, 0, 17)
-RBox.Size = UDim2.new(0, 75, 0, 20)
-RBox.Font = Enum.Font.GothamMedium
-RBox.Text = "102"
-RBox.TextColor3 = Color3.fromRGB(220, 221, 222)
+RBox.Parent = MainFrame
+RBox.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+RBox.BorderSizePixel = 0
+RBox.Position = UDim2.new(0, 210, 0, 45)
+RBox.Size = UDim2.new(0, 70, 0, 20)
+RBox.Font = Enum.Font.Gotham
+RBox.Text = "255"
+RBox.TextColor3 = Color3.new(1, 1, 1)
 RBox.TextSize = 12
 
--- Green Slider Section
-local GSection = Instance.new("Frame")
-GSection.Parent = MainFrame
-GSection.BackgroundTransparency = 1
-GSection.Position = UDim2.new(0, 15, 0, 105)
-GSection.Size = UDim2.new(1, -30, 0, 40)
-
+-- Green Slider
 local GLabel = Instance.new("TextLabel")
-GLabel.Parent = GSection
+GLabel.Parent = MainFrame
 GLabel.BackgroundTransparency = 1
-GLabel.Position = UDim2.new(0, 0, 0, 0)
-GLabel.Size = UDim2.new(0, 100, 0, 20)
-GLabel.Font = Enum.Font.GothamMedium
-GLabel.Text = "GREEN"
-GLabel.TextColor3 = Color3.fromRGB(185, 187, 190)
-GLabel.TextSize = 12
+GLabel.Position = UDim2.new(0, 20, 0, 85)
+GLabel.Size = UDim2.new(0, 30, 0, 20)
+GLabel.Font = Enum.Font.Gotham
+GLabel.Text = "G:"
+GLabel.TextColor3 = Color3.fromRGB(100, 255, 100)
+GLabel.TextSize = 14
 GLabel.TextXAlignment = Enum.TextXAlignment.Left
 
-local GSliderBG = Instance.new("Frame")
-GSliderBG.Parent = GSection
-GSliderBG.BackgroundColor3 = Color3.fromRGB(24, 25, 28)
-GSliderBG.BorderSizePixel = 1
-GSliderBG.BorderColor3 = Color3.fromRGB(0, 0, 0)
-GSliderBG.Position = UDim2.new(0, 0, 0, 22)
-GSliderBG.Size = UDim2.new(0, 210, 0, 6)
+local GSlider = Instance.new("Frame")
+GSlider.Parent = MainFrame
+GSlider.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+GSlider.BorderSizePixel = 0
+GSlider.Position = UDim2.new(0, 50, 0, 85)
+GSlider.Size = UDim2.new(0, 150, 0, 20)
 
-local GSliderButton = Instance.new("Frame")
-GSliderButton.Parent = GSliderBG
-GSliderButton.BackgroundColor3 = Color3.fromRGB(67, 181, 129) -- Discord green
+local GSliderButton = Instance.new("TextButton")
+GSliderButton.Parent = GSlider
+GSliderButton.BackgroundColor3 = Color3.fromRGB(100, 255, 100)
 GSliderButton.BorderSizePixel = 0
-GSliderButton.Size = UDim2.new(0.7, 0, 1, 0)
-
-local GSliderHitbox = Instance.new("TextButton")
-GSliderHitbox.Parent = GSliderBG
-GSliderHitbox.BackgroundTransparency = 1
-GSliderHitbox.Size = UDim2.new(1, 0, 1, 0)
-GSliderHitbox.Text = ""
+GSliderButton.Size = UDim2.new(1, 0, 1, 0)
+GSliderButton.Text = ""
 
 local GBox = Instance.new("TextBox")
-GBox.Parent = GSection
-GBox.BackgroundColor3 = Color3.fromRGB(24, 25, 28)
-GBox.BorderSizePixel = 1
-GBox.BorderColor3 = Color3.fromRGB(0, 0, 0)
-GBox.Position = UDim2.new(0, 220, 0, 17)
-GBox.Size = UDim2.new(0, 75, 0, 20)
-GBox.Font = Enum.Font.GothamMedium
-GBox.Text = "178"
-GBox.TextColor3 = Color3.fromRGB(220, 221, 222)
+GBox.Parent = MainFrame
+GBox.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+GBox.BorderSizePixel = 0
+GBox.Position = UDim2.new(0, 210, 0, 85)
+GBox.Size = UDim2.new(0, 70, 0, 20)
+GBox.Font = Enum.Font.Gotham
+GBox.Text = "255"
+GBox.TextColor3 = Color3.new(1, 1, 1)
 GBox.TextSize = 12
 
--- Blue Slider Section
-local BSection = Instance.new("Frame")
-BSection.Parent = MainFrame
-BSection.BackgroundTransparency = 1
-BSection.Position = UDim2.new(0, 15, 0, 155)
-BSection.Size = UDim2.new(1, -30, 0, 40)
-
+-- Blue Slider
 local BLabel = Instance.new("TextLabel")
-BLabel.Parent = BSection
+BLabel.Parent = MainFrame
 BLabel.BackgroundTransparency = 1
-BLabel.Position = UDim2.new(0, 0, 0, 0)
-BLabel.Size = UDim2.new(0, 100, 0, 20)
-BLabel.Font = Enum.Font.GothamMedium
-BLabel.Text = "BLUE"
-BLabel.TextColor3 = Color3.fromRGB(185, 187, 190)
-BLabel.TextSize = 12
+BLabel.Position = UDim2.new(0, 20, 0, 125)
+BLabel.Size = UDim2.new(0, 30, 0, 20)
+BLabel.Font = Enum.Font.Gotham
+BLabel.Text = "B:"
+BLabel.TextColor3 = Color3.fromRGB(100, 100, 255)
+BLabel.TextSize = 14
 BLabel.TextXAlignment = Enum.TextXAlignment.Left
 
-local BSliderBG = Instance.new("Frame")
-BSliderBG.Parent = BSection
-BSliderBG.BackgroundColor3 = Color3.fromRGB(24, 25, 28)
-BSliderBG.BorderSizePixel = 1
-BSliderBG.BorderColor3 = Color3.fromRGB(0, 0, 0)
-BSliderBG.Position = UDim2.new(0, 0, 0, 22)
-BSliderBG.Size = UDim2.new(0, 210, 0, 6)
+local BSlider = Instance.new("Frame")
+BSlider.Parent = MainFrame
+BSlider.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+BSlider.BorderSizePixel = 0
+BSlider.Position = UDim2.new(0, 50, 0, 125)
+BSlider.Size = UDim2.new(0, 150, 0, 20)
 
-local BSliderButton = Instance.new("Frame")
-BSliderButton.Parent = BSliderBG
-BSliderButton.BackgroundColor3 = Color3.fromRGB(88, 101, 242) -- Discord blurple
+local BSliderButton = Instance.new("TextButton")
+BSliderButton.Parent = BSlider
+BSliderButton.BackgroundColor3 = Color3.fromRGB(100, 100, 255)
 BSliderButton.BorderSizePixel = 0
 BSliderButton.Size = UDim2.new(1, 0, 1, 0)
-
-local BSliderHitbox = Instance.new("TextButton")
-BSliderHitbox.Parent = BSliderBG
-BSliderHitbox.BackgroundTransparency = 1
-BSliderHitbox.Size = UDim2.new(1, 0, 1, 0)
-BSliderHitbox.Text = ""
+BSliderButton.Text = ""
 
 local BBox = Instance.new("TextBox")
-BBox.Parent = BSection
-BBox.BackgroundColor3 = Color3.fromRGB(24, 25, 28)
-BBox.BorderSizePixel = 1
-BBox.BorderColor3 = Color3.fromRGB(0, 0, 0)
-BBox.Position = UDim2.new(0, 220, 0, 17)
-BBox.Size = UDim2.new(0, 75, 0, 20)
-BBox.Font = Enum.Font.GothamMedium
+BBox.Parent = MainFrame
+BBox.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+BBox.BorderSizePixel = 0
+BBox.Position = UDim2.new(0, 210, 0, 125)
+BBox.Size = UDim2.new(0, 70, 0, 20)
+BBox.Font = Enum.Font.Gotham
 BBox.Text = "255"
-BBox.TextColor3 = Color3.fromRGB(220, 221, 222)
+BBox.TextColor3 = Color3.new(1, 1, 1)
 BBox.TextSize = 12
 
 -- Color Preview
-local PreviewLabel = Instance.new("TextLabel")
-PreviewLabel.Parent = MainFrame
-PreviewLabel.BackgroundTransparency = 1
-PreviewLabel.Position = UDim2.new(0, 15, 0, 205)
-PreviewLabel.Size = UDim2.new(0, 100, 0, 20)
-PreviewLabel.Font = Enum.Font.GothamMedium
-PreviewLabel.Text = "PREVIEW"
-PreviewLabel.TextColor3 = Color3.fromRGB(185, 187, 190)
-PreviewLabel.TextSize = 12
-PreviewLabel.TextXAlignment = Enum.TextXAlignment.Left
-
 local ColorPreview = Instance.new("Frame")
 ColorPreview.Parent = MainFrame
-ColorPreview.BackgroundColor3 = Color3.fromRGB(102, 178, 255)
-ColorPreview.BorderSizePixel = 1
-ColorPreview.BorderColor3 = Color3.fromRGB(0, 0, 0)
-ColorPreview.Position = UDim2.new(0, 15, 0, 227)
-ColorPreview.Size = UDim2.new(1, -30, 0, 35)
+ColorPreview.BackgroundColor3 = Color3.new(1, 1, 1)
+ColorPreview.BorderSizePixel = 0
+ColorPreview.Position = UDim2.new(0, 50, 0, 165)
+ColorPreview.Size = UDim2.new(0, 230, 0, 40)
+
+local PreviewCorner = Instance.new("UICorner")
+PreviewCorner.CornerRadius = UDim.new(0, 6)
+PreviewCorner.Parent = ColorPreview
+
+local PreviewLabel = Instance.new("TextLabel")
+PreviewLabel.Parent = ColorPreview
+PreviewLabel.BackgroundTransparency = 1
+PreviewLabel.Size = UDim2.new(1, 0, 1, 0)
+PreviewLabel.Font = Enum.Font.GothamBold
+PreviewLabel.Text = "Color Preview"
+PreviewLabel.TextColor3 = Color3.new(0, 0, 0)
+PreviewLabel.TextSize = 14
 
 -- Tracer Toggle Button
 local TracerToggle = Instance.new("TextButton")
 TracerToggle.Parent = MainFrame
-TracerToggle.BackgroundColor3 = Color3.fromRGB(67, 181, 129)
-TracerToggle.BorderSizePixel = 1
-TracerToggle.BorderColor3 = Color3.fromRGB(0, 0, 0)
-TracerToggle.Position = UDim2.new(0, 15, 0, 272)
-TracerToggle.Size = UDim2.new(1, -30, 0, 28)
+TracerToggle.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+TracerToggle.BorderSizePixel = 0
+TracerToggle.Position = UDim2.new(0, 50, 0, 215)
+TracerToggle.Size = UDim2.new(0, 230, 0, 30)
 TracerToggle.Font = Enum.Font.GothamBold
-TracerToggle.Text = "TRACERS: ENABLED"
+TracerToggle.Text = "Tracers: ON"
 TracerToggle.TextColor3 = Color3.new(1, 1, 1)
-TracerToggle.TextSize = 12
+TracerToggle.TextSize = 13
+
+local TracerCorner = Instance.new("UICorner")
+TracerCorner.CornerRadius = UDim.new(0, 6)
+TracerCorner.Parent = TracerToggle
 
 TracerToggle.MouseButton1Click:Connect(function()
 	TracersEnabled = not TracersEnabled
 	if TracersEnabled then
-		TracerToggle.Text = "TRACERS: ENABLED"
-		TracerToggle.BackgroundColor3 = Color3.fromRGB(67, 181, 129)
+		TracerToggle.Text = "Tracers: ON"
+		TracerToggle.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
 	else
-		TracerToggle.Text = "TRACERS: DISABLED"
-		TracerToggle.BackgroundColor3 = Color3.fromRGB(237, 66, 69)
+		TracerToggle.Text = "Tracers: OFF"
+		TracerToggle.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
 	end
 end)
+
+-- Instructions
+local Instructions = Instance.new("TextLabel")
+Instructions.Parent = MainFrame
+Instructions.BackgroundTransparency = 1
+Instructions.Position = UDim2.new(0, 0, 0, 255)
+Instructions.Size = UDim2.new(1, 0, 0, 20)
+Instructions.Font = Enum.Font.Gotham
+Instructions.Text = "Press L to toggle UI"
+Instructions.TextColor3 = Color3.fromRGB(180, 180, 180)
+Instructions.TextSize = 11
 
 ScreenGui.Parent = game:GetService("CoreGui")
 
 -- Update ESP Color Function
 local function updateESPColor()
-	RValue = math.clamp(tonumber(RBox.Text) or 102, 0, 255)
-	GValue = math.clamp(tonumber(GBox.Text) or 178, 0, 255)
+	RValue = math.clamp(tonumber(RBox.Text) or 255, 0, 255)
+	GValue = math.clamp(tonumber(GBox.Text) or 255, 0, 255)
 	BValue = math.clamp(tonumber(BBox.Text) or 255, 0, 255)
 	
 	ESPColor = Color3.fromRGB(RValue, GValue, BValue)
@@ -285,10 +245,10 @@ local function updateESPColor()
 end
 
 -- Slider Functionality
-local function setupSlider(sliderBG, sliderButton, hitbox, textBox)
+local function setupSlider(slider, sliderButton, textBox, getValue, setValue)
 	local dragging = false
 	
-	hitbox.MouseButton1Down:Connect(function()
+	sliderButton.MouseButton1Down:Connect(function()
 		dragging = true
 	end)
 	
@@ -301,8 +261,8 @@ local function setupSlider(sliderBG, sliderButton, hitbox, textBox)
 	RunService.RenderStepped:Connect(function()
 		if dragging then
 			local mouse = UIS:GetMouseLocation()
-			local relativeX = math.clamp(mouse.X - sliderBG.AbsolutePosition.X, 0, sliderBG.AbsoluteSize.X)
-			local percentage = relativeX / sliderBG.AbsoluteSize.X
+			local relativeX = math.clamp(mouse.X - slider.AbsolutePosition.X, 0, slider.AbsoluteSize.X)
+			local percentage = relativeX / slider.AbsoluteSize.X
 			local value = math.floor(percentage * 255)
 			
 			textBox.Text = tostring(value)
@@ -311,9 +271,9 @@ local function setupSlider(sliderBG, sliderButton, hitbox, textBox)
 	end)
 end
 
-setupSlider(RSliderBG, RSliderButton, RSliderHitbox, RBox)
-setupSlider(GSliderBG, GSliderButton, GSliderHitbox, GBox)
-setupSlider(BSliderBG, BSliderButton, BSliderHitbox, BBox)
+setupSlider(RSlider, RSliderButton, RBox)
+setupSlider(GSlider, GSliderButton, GBox)
+setupSlider(BSlider, BSliderButton, BBox)
 
 -- TextBox Functionality
 RBox.FocusLost:Connect(updateESPColor)
@@ -353,15 +313,15 @@ local function createESP(player)
 
 	esp.Name.Size = 14
 	esp.Name.Center = true
-	esp.Name.Outline = false
+	esp.Name.Outline = true
 
 	esp.Distance.Size = 13
 	esp.Distance.Center = true
-	esp.Distance.Outline = false
+	esp.Distance.Outline = true
 
 	esp.Item.Size = 13
 	esp.Item.Center = true
-	esp.Item.Outline = false
+	esp.Item.Outline = true
 
 	esp.HealthBar.Thickness = 2
 	esp.HealthBarBG.Thickness = 2
@@ -456,6 +416,7 @@ RunService.RenderStepped:Connect(function()
 						esp.Item.Visible = false
 					end
 
+
 					local healthPercent = humanoid.Health / humanoid.MaxHealth
 					local barHeight = height
 					local barY = boxPos.Y
@@ -484,7 +445,7 @@ end)
 pcall(function()
     game:GetService("StarterGui"):SetCore("SendNotification", {
         Title = "vivds the goat",
-        Text = "nigguh esp v4",
+        Text = "nigguh esp v3",
         Duration = 5
     })
 end)
