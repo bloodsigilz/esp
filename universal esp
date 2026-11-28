@@ -444,15 +444,9 @@ end)
 
 pcall(function()
     game:GetService("StarterGui"):SetCore("SendNotification", {
-        Title = "vivds the goat",
-        Text = "nigguh esp v3",
+        Title = "hoje o palhasso riu",
+        Text = "esp mc palhacinho",
         Duration = 5
     })
 end)
-pcall(function()
-    game:GetService("StarterGui"):SetCore("SendNotification", {
-        Title = "vivds the goat",
-        Text = "K to enable, L to change color <3",
-        Duration = 10
-    })
-end)
+
